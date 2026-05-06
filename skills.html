@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills Journey - Lalit Kumar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .track-section {
+        position: relative;
+      }
+
+      .track-line {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #cbd5e1;
+        transform: translateX(-50%);
+      }
+
+      .track-filled {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 4px;
+        height: 0%;
+        background: repeating-linear-gradient(
+          to bottom,
+          #334155 0px,
+          #334155 12px,
+          transparent 12px,
+          transparent 24px
+        );
+        transform: translateX(-50%);
+        transition: height 0.1s linear;
+        z-index: 2;
+      }
+
+      .track-filled::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 28px;
+        transform: translateX(-50%);
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 8px,
+          #94a3b8 8px,
+          #94a3b8 11px,
+          transparent 11px,
+          transparent 24px
+        );
+        opacity: 0.5;
+      }
+
+      .train-container {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        z-index: 20;
+        pointer-events: none;
+        transition: top 0.1s linear;
+      }
+
+      .train-emoji {
+        font-size: 2rem;
+        display: block;
+        animation: trainWiggle 0.6s ease-in-out infinite;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+      }
+
+      @keyframes trainWiggle {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-2px) rotate(-1deg);
+        }
+        75% {
+          transform: translateY(-2px) rotate(1deg);
+        }
+      }
+
+      .smoke-container {
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .smoke {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #94a3b8;
+        border-radius: 50%;
+        opacity: 0;
+        animation: smokeRise 1.5s ease-out infinite;
+      }
+
+      .smoke:nth-child(1) {
+        left: 0;
+      }
+      .smoke:nth-child(2) {
+        animation-delay: 0.5s;
+        left: -6px;
+      }
+      .smoke:nth-child(3) {
+        animation-delay: 1s;
+        left: 6px;
+      }
+
+      @keyframes smokeRise {
+        0% {
+          opacity: 0.6;
+          transform: translateY(0) scale(0.4);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-35px) scale(1.8);
+        }
+      }
+
+      .train-wheels {
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+      }
+
+      .wheel {
+        width: 6px;
+        height: 6px;
+        border: 1.5px solid #475569;
+        border-radius: 50%;
+        animation: wheelSpin 0.4s linear infinite;
+      }
+
+      @keyframes wheelSpin {
+        0% {
+          border-color: #475569 transparent #475569 transparent;
+        }
+        50% {
+          border-color: transparent #475569 transparent #475569;
+        }
+        100% {
+          border-color: #475569 transparent #475569 transparent;
+        }
+      }
+
+      .station {
+        opacity: 0;
+        transform: translateX(60px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .station.left {
+        transform: translateX(-60px);
+      }
+
+      .station.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .station-dot {
+        position: relative;
+        z-index: 5;
+      }
+
+      .station-dot::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        opacity: 0;
+        animation: dotPulse 2s ease-out infinite;
+      }
+
+      .station-dot.learning::after {
+        border-color: #f59e0b;
+        animation: dotPulse 1.5s ease-out infinite;
+      }
+
+      .station-dot.passed {
+        box-shadow: 0 0 12px currentColor;
+        transition: box-shadow 0.5s ease;
+      }
+
+      @keyframes dotPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        100% {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+      }
+
+      .station-card {
+        transition: all 0.3s ease;
+      }
+
+      .station-card:hover {
+        transform: translateY(-4px) !important;
+        box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+      }
+
+      .sparkle {
+        position: absolute;
+        animation: sparkle 1.5s ease-in-out infinite;
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .cloud {
+        position: fixed;
+        opacity: 0.05;
+        animation: cloudFloat 25s linear infinite;
+        z-index: 0;
+      }
+
+      .cloud:nth-child(2) {
+        animation-duration: 32s;
+        animation-delay: -10s;
+      }
+
+      .cloud:nth-child(3) {
+        animation-duration: 28s;
+        animation-delay: -18s;
+      }
+
+      @keyframes cloudFloat {
+        0% {
+          transform: translateX(-200px);
+        }
+        100% {
+          transform: translateX(calc(100vw + 200px));
+        }
+      }
+
+      .flag {
+        animation: flagWave 1s ease-in-out infinite alternate;
+      }
+
+      @keyframes flagWave {
+        0% {
+          transform: rotate(-5deg);
+        }
+        100% {
+          transform: rotate(5deg);
+        }
+      }
+
+      .future-station {
+        filter: blur(0.5px);
+        opacity: 0.6;
+      }
+
+      .future-station:hover {
+        filter: blur(0);
+        opacity: 1;
+      }
+
+      .horn-indicator {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1e293b;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 50;
+        pointer-events: none;
+      }
+
+      .horn-indicator.show {
+        opacity: 1;
+      }
+
+      .speed-lines {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 15;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .speed-lines.fast {
+        opacity: 1;
+      }
+
+      .speed-line {
+        width: 2px;
+        height: 20px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          #94a3b8,
+          transparent
+        );
+        position: absolute;
+      }
+
+      .speed-line:nth-child(1) {
+        left: -15px;
+        top: 10px;
+      }
+      .speed-line:nth-child(2) {
+        left: 15px;
+        top: 5px;
+      }
+      .speed-line:nth-child(3) {
+        left: -10px;
+        top: 25px;
+      }
+
+      /* Section divider decoration */
+      .section-badge {
+        position: relative;
+        z-index: 10;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased">
+    <!-- Floating Clouds -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <i
+        class="cloud fa-solid fa-cloud text-8xl text-slate-400"
+        style="top: 10%"
+      ></i>
+      <i
+        class="cloud fa-solid fa-cloud text-6xl text-slate-400"
+        style="top: 35%"
+      ></i>
+      <i
+        class="cloud fa-solid fa-cloud text-7xl text-slate-400"
+        style="top: 65%"
+      ></i>
+    </div>
+
+    <!-- Horn Indicator -->
+    <div class="horn-indicator" id="horn">🚂 Choo Choo!</div>
+
+    <!-- Header -->
+    <header
+      class="max-w-3xl w-full mx-auto px-6 py-8 flex items-center justify-between relative z-10"
+    >
+      <a
+        href="./index.html"
+        class="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors duration-200 text-sm font-medium"
+      >
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+      </a>
+      <a
+        href="./index.html"
+        class="text-lg font-semibold text-slate-900 hover:text-blue-600 transition-colors duration-200"
+      >
+        Lalit Kumar
+      </a>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-3xl w-full mx-auto px-6 pb-20 flex-1 relative z-10">
+      <!-- Page Title -->
+      <section class="text-center mb-16">
+        <h1
+          class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
+        >
+          🛤️ My Skills Journey
+        </h1>
+        <p class="text-slate-500 mt-2">
+          Scroll down to ride the train through my skills
+        </p>
+        <div class="mt-4 animate-bounce text-slate-400">
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+      </section>
+
+      <!-- TRACK SECTION -->
+      <section class="track-section relative" id="track-section">
+        <!-- Background Track -->
+        <div class="track-line"></div>
+        <!-- Filled Track -->
+        <div class="track-filled" id="track-filled"></div>
+
+        <!-- MOVING TRAIN -->
+        <div class="train-container" id="train">
+          <div class="smoke-container">
+            <div class="smoke"></div>
+            <div class="smoke"></div>
+            <div class="smoke"></div>
+          </div>
+          <div class="train-emoji">🚂</div>
+          <div class="train-wheels">
+            <div class="wheel"></div>
+            <div class="wheel"></div>
+          </div>
+          <div class="speed-lines" id="speed-lines">
+            <div class="speed-line"></div>
+            <div class="speed-line"></div>
+            <div class="speed-line"></div>
+          </div>
+        </div>
+
+        <!-- ================================ -->
+        <!--    FULL STACK - MASTERED         -->
+        <!-- ================================ -->
+
+        <div class="text-center section-badge mb-12 pt-16">
+          <span
+            class="bg-green-100 text-green-700 text-xs font-semibold px-4 py-1.5 rounded-full"
+          >
+            ✅ Full Stack — Mastered
+          </span>
+        </div>
+
+        <!-- Station 1: HTML & CSS -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-orange-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-html5 text-orange-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">HTML & CSS</h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Semantic HTML, Flexbox, Grid, Responsive Design, Animations
+            </p>
+            <span
+              class="sparkle text-yellow-400 text-xs absolute -top-2 -right-2"
+              style="animation-delay: 0s"
+              >✦</span
+            >
+          </div>
+        </div>
+
+        <!-- Station 2: JavaScript -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-yellow-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-js text-yellow-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">JavaScript</h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              ES6+, DOM, Async/Await, Closures, Prototypes, Event Loop
+            </p>
+            <span
+              class="sparkle text-yellow-400 text-xs absolute -top-2 -right-2"
+              style="animation-delay: 0.5s"
+              >✦</span
+            >
+          </div>
+        </div>
+
+        <!-- Station 3: TypeScript -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center"
+              >
+                <span class="text-blue-600 text-xs font-bold">TS</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">TypeScript</h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Types, Interfaces, Generics, Enums, Type Guards, Utility Types
+            </p>
+            <span
+              class="sparkle text-yellow-400 text-xs absolute -top-2 -right-2"
+              style="animation-delay: 0.3s"
+              >✦</span
+            >
+          </div>
+        </div>
+
+        <!-- Station 4: React -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-cyan-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-react text-cyan-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">ReactJS</h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Hooks, Context, Router, State Management, Component Patterns
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 5: NextJS -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center"
+              >
+                <span class="text-white text-xs font-bold">N</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">NextJS</h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              SSR, SSG, API Routes, App Router, Server Components, NextAuth
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 6: Node & Express -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-green-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-node-js text-green-600 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  NodeJS & Express
+                </h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              REST APIs, Middleware, Auth, JWT, MVC Pattern, WebSockets
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 7: PostgreSQL & Prisma -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-indigo-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-database text-indigo-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  PostgreSQL & Prisma
+                </h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Queries, Joins, Indexes, Relations, Prisma ORM, Migrations
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 8: GraphQL & tRPC -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-pink-100 rounded-lg flex items-center justify-center"
+              >
+                <i
+                  class="fa-solid fa-diagram-project text-pink-500 text-lg"
+                ></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  GraphQL & tRPC
+                </h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Queries, Mutations, Resolvers, Type-safe APIs, End-to-end typing
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 9: Monorepo & Turborepo -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-violet-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-cubes text-violet-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  Monorepo & Turborepo
+                </h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Workspaces, Shared packages, Caching, Pipeline builds
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 10: WebSockets -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-emerald-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-bolt text-emerald-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">WebSockets</h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Real-time communication, Socket.io, Live updates, Chat systems
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 11: TailwindCSS -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-sky-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-wind text-sky-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  TailwindCSS
+                </h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Utility-first, Custom config, Responsive, Dark mode, Animations
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 12: Git & GitHub -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-20 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-green-500 rounded-full border-4 border-white shadow-md text-green-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-red-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-git-alt text-red-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  Git & GitHub
+                </h3>
+                <span class="text-xs text-green-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Branching, Merge, Rebase, Pull Requests, Code Reviews
+            </p>
+          </div>
+        </div>
+
+        <!-- ================================ -->
+        <!--    DEVOPS — MASTERED             -->
+        <!-- ================================ -->
+
+        <div class="text-center section-badge mb-12">
+          <span
+            class="bg-blue-100 text-blue-700 text-xs font-semibold px-4 py-1.5 rounded-full"
+          >
+            🚀 DevOps — Mastered
+          </span>
+        </div>
+
+        <!-- Station 13: Docker -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-blue-500 rounded-full border-4 border-white shadow-md text-blue-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-docker text-blue-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">Docker</h3>
+                <span class="text-xs text-blue-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Containers, Images, Compose, Volumes, Multi-stage builds
+            </p>
+            <span
+              class="sparkle text-blue-400 text-xs absolute -top-2 -right-2"
+              style="animation-delay: 0.2s"
+              >✦</span
+            >
+          </div>
+        </div>
+
+        <!-- Station 14: CI/CD -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-blue-500 rounded-full border-4 border-white shadow-md text-blue-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-teal-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-rotate text-teal-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">CI/CD</h3>
+                <span class="text-xs text-blue-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              GitHub Actions, Pipelines, Automated Testing, Deployments
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 15: AWS -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-blue-500 rounded-full border-4 border-white shadow-md text-blue-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-orange-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-brands fa-aws text-orange-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">AWS</h3>
+                <span class="text-xs text-blue-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              EC2, ECR, ECS, EKS, ASGs, S3, Load Balancers, VPC
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 16: Kubernetes, ArgoCD, GitOps, Helm -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-blue-500 rounded-full border-4 border-white shadow-md text-blue-500"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-indigo-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-dharmachakra text-indigo-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">
+                  Kubernetes & GitOps
+                </h3>
+                <span class="text-xs text-blue-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Pods, Services, Deployments, Helm Charts, ArgoCD, GitOps workflows
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 17: Monitoring -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-20 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot w-5 h-5 bg-blue-500 rounded-full border-4 border-white shadow-md text-blue-500"
+            ></div>
+          </div>
+          <div
+            class="station left station-card bg-white border border-slate-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-white border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-rose-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-chart-line text-rose-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">Monitoring</h3>
+                <span class="text-xs text-blue-600 font-medium">Mastered</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              NewRelic, Prometheus, Grafana, Dashboards, Alerts, Metrics
+            </p>
+          </div>
+        </div>
+
+        <!-- ================================ -->
+        <!--    CURRENTLY LEARNING            -->
+        <!-- ================================ -->
+
+        <div class="text-center section-badge mb-12">
+          <span
+            class="bg-amber-100 text-amber-700 text-xs font-semibold px-4 py-1.5 rounded-full"
+          >
+            📚 Currently Learning
+          </span>
+        </div>
+
+        <!-- Station 18: Serverless -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-20 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="station-dot learning w-5 h-5 bg-amber-400 rounded-full border-4 border-white shadow-md text-amber-400"
+            ></div>
+          </div>
+          <div
+            class="station station-card bg-amber-50/50 border border-amber-200 rounded-xl p-5 w-full max-w-xs relative"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-amber-50 border-l border-b border-amber-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-amber-100 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-cloud-bolt text-amber-500 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900 text-sm">Serverless</h3>
+                <span class="text-xs text-amber-600 font-medium"
+                  >In Progress</span
+                >
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-3">
+              Lambda, API Gateway, DynamoDB, CloudFormation, SAM
+            </p>
+            <div class="w-full bg-slate-200 rounded-full h-1.5">
+              <div
+                class="progress-bar bg-amber-400 h-1.5 rounded-full"
+                style="--target-width: 40%"
+              ></div>
+            </div>
+            <span class="text-xs text-amber-600 font-medium mt-1 block"
+              >40%</span
+            >
+          </div>
+        </div>
+
+        <!-- ================================ -->
+        <!--    FUTURE DESTINATIONS           -->
+        <!-- ================================ -->
+
+        <div class="text-center section-badge mb-12">
+          <span
+            class="bg-slate-100 text-slate-500 text-xs font-semibold px-4 py-1.5 rounded-full"
+          >
+            🎯 Future Destinations
+          </span>
+        </div>
+
+        <!-- Station 19: System Design -->
+        <div
+          class="station-wrapper relative flex items-center justify-end mb-16 pr-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="w-5 h-5 bg-slate-300 rounded-full border-4 border-white shadow-md"
+            ></div>
+          </div>
+          <div
+            class="station left future-station station-card bg-slate-50 border border-slate-200 rounded-xl p-5 w-full max-w-xs relative transition-all duration-500"
+          >
+            <div
+              class="absolute -right-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-slate-50 border-r border-t border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-slate-200 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-sitemap text-slate-400 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-500 text-sm">
+                  System Design
+                </h3>
+                <span class="text-xs text-slate-400 font-medium">Upcoming</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Scalability, Microservices, Load Balancing, Caching, Message
+              Queues
+            </p>
+          </div>
+        </div>
+
+        <!-- Station 20: Rust / Go -->
+        <div
+          class="station-wrapper relative flex items-center justify-start mb-16 pl-[calc(50%+32px)]"
+        >
+          <div class="absolute left-1/2 -translate-x-1/2 z-10">
+            <div
+              class="w-5 h-5 bg-slate-300 rounded-full border-4 border-white shadow-md"
+            ></div>
+          </div>
+          <div
+            class="station future-station station-card bg-slate-50 border border-slate-200 rounded-xl p-5 w-full max-w-xs relative transition-all duration-500"
+          >
+            <div
+              class="absolute -left-2 top-1/2 -translate-y-1/2 w-3 h-3 bg-slate-50 border-l border-b border-slate-200 rotate-45"
+            ></div>
+            <div class="flex items-center gap-3 mb-2">
+              <div
+                class="w-9 h-9 bg-slate-200 rounded-lg flex items-center justify-center"
+              >
+                <i class="fa-solid fa-code text-slate-400 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-500 text-sm">Rust / Go</h3>
+                <span class="text-xs text-slate-400 font-medium">Upcoming</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Systems programming, Performance, Concurrency
+            </p>
+          </div>
+        </div>
+
+        <!-- DESTINATION FLAG -->
+        <div class="text-center relative z-10 pt-4 pb-8">
+          <div class="flag inline-block text-4xl mb-3 origin-bottom">🏁</div>
+          <h3 class="text-lg font-bold text-slate-900">Full Stack Master</h3>
+          <p class="text-sm text-slate-500 mt-1">The journey continues...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="max-w-3xl w-full mx-auto px-6 py-8 border-t border-slate-100 relative z-10"
+    >
+      <p class="text-center text-sm text-slate-500">
+        By
+        <a
+          href="https://github.com/LALIT666"
+          target="_blank"
+          class="text-blue-600 hover:underline underline-offset-4"
+          >Lalit Kumar</a
+        >
+        ⭐️ the repo on
+        <a
+          target="_blank"
+          href="https://github.com/LALIT666"
+          class="text-blue-600 hover:underline underline-offset-4"
+          >GitHub</a
+        >
+      </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      const train = document.getElementById("train");
+      const trackFilled = document.getElementById("track-filled");
+      const trackSection = document.getElementById("track-section");
+      const speedLines = document.getElementById("speed-lines");
+      const horn = document.getElementById("horn");
+      const stations = document.querySelectorAll(".station");
+      const stationDots = document.querySelectorAll(".station-dot");
+      const stationWrappers = document.querySelectorAll(".station-wrapper");
+
+      let lastScrollY = window.scrollY;
+      let scrollSpeed = 0;
+      let hornTimeout;
+
+      function updateTrain() {
+        const sectionTop = trackSection.offsetTop;
+        const sectionHeight = trackSection.offsetHeight;
+
+        const scrollY = window.scrollY;
+        const relativeScroll = scrollY - sectionTop + window.innerHeight * 0.4;
+
+        const trainPos = Math.max(0, Math.min(relativeScroll, sectionHeight));
+
+        train.style.top = trainPos + "px";
+        trackFilled.style.height = trainPos + "px";
+
+        scrollSpeed = Math.abs(scrollY - lastScrollY);
+        lastScrollY = scrollY;
+
+        if (scrollSpeed > 15) {
+          speedLines.classList.add("fast");
+        } else {
+          speedLines.classList.remove("fast");
+        }
+
+        stationWrappers.forEach((wrapper) => {
+          const wrapperRect = wrapper.getBoundingClientRect();
+          const wrapperMiddle = wrapperRect.top + wrapperRect.height / 2;
+
+          if (
+            Math.abs(wrapperMiddle - window.innerHeight * 0.4) < 50 &&
+            scrollSpeed > 5
+          ) {
+            showHorn();
+            const dot = wrapper.querySelector(".station-dot");
+            if (dot) dot.classList.add("passed");
+          }
+        });
+
+        requestAnimationFrame(updateTrain);
+      }
+
+      function showHorn() {
+        horn.classList.add("show");
+        clearTimeout(hornTimeout);
+        hornTimeout = setTimeout(() => {
+          horn.classList.remove("show");
+        }, 800);
+      }
+
+      requestAnimationFrame(updateTrain);
+
+      const stationObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        {
+          threshold: 0.2,
+          rootMargin: "0px 0px -50px 0px",
+        },
+      );
+
+      stations.forEach((station) => {
+        stationObserver.observe(station);
+      });
+
+      const progressObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const targetWidth =
+                entry.target.style.getPropertyValue("--target-width");
+              entry.target.style.width = targetWidth;
+              entry.target.style.transition =
+                "width 1.5s cubic-bezier(0.16, 1, 0.3, 1)";
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      document.querySelectorAll(".progress-bar").forEach((bar) => {
+        bar.style.width = "0%";
+        progressObserver.observe(bar);
+      });
+    </script>
+  </body>
+</html>

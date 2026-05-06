@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lalit Web Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Smooth transitions for game */
+      body {
+        transition: background-color 0.3s ease;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased">
+    <!-- Header -->
+    <header
+      class="max-w-2xl w-full mx-auto px-6 py-8 flex items-center justify-between"
+    >
+      <a
+        href="/"
+        class="text-lg font-semibold text-slate-900 hover:text-blue-600 transition-colors duration-200"
+      >
+        Lalit Kumar
+      </a>
+      <nav class="flex items-center gap-5">
+        <a
+          target="_blank"
+          href="https://github.com/LALIT666"
+          class="text-slate-500 hover:text-slate-900 transition-colors duration-200"
+        >
+          <i class="fa-brands fa-github text-xl"></i>
+        </a>
+        <a
+          target="_blank"
+          href="https://www.linkedin.com/in/lalit-kumar-9a55b72ab/"
+          class="text-slate-500 hover:text-blue-600 transition-colors duration-200"
+        >
+          <i class="fa-brands fa-linkedin text-xl"></i>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main
+      class="max-w-2xl w-full mx-auto px-6 pb-16 flex flex-col gap-20 flex-1"
+    >
+      <!-- Intro Section -->
+      <section class="flex flex-col gap-5">
+        <div class="space-y-1">
+          <h1
+            class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight"
+          >
+            Hallo wie geht's! I'm Lalit...
+          </h1>
+          <p class="text-blue-600 font-medium">Software Developer</p>
+        </div>
+
+        <p class="text-slate-600 max-w-md leading-relaxed">
+          Software developer by skill, overthinker by default. Based in Germany,
+          surviving on code, chai, and random late-night ideas. I build things
+          on the internet that may or may not break… but hey, at least they look
+          cool.
+        </p>
+
+        <div class="flex items-center gap-5 pt-2">
+          <i
+            class="fa-solid fa-arrow-right text-blue-500 -rotate-45 text-sm"
+          ></i>
+          <a
+            href="mailto:lk4244373@gmail.com"
+            class="text-blue-600 hover:text-blue-800 hover:underline underline-offset-4 transition-colors"
+          >
+            Email me
+          </a>
+          <a
+            target="_blank"
+            href="https://github.com/LALIT666"
+            class="text-blue-600 hover:text-blue-800 hover:underline underline-offset-4 transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            target="_blank"
+            href="https://www.linkedin.com/in/lalit-kumar-9a55b72ab/"
+            class="text-blue-600 hover:text-blue-800 hover:underline underline-offset-4 transition-colors"
+          >
+            LinkedIn
+          </a>
+        </div>
+
+        <!-- Play Game Button -->
+        <div id="play-game" class="pt-2">
+          <button
+            onclick="playGame()"
+            class="px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 active:scale-95 transition-all duration-200 shadow-sm"
+          >
+            Play game? 🎮
+          </button>
+        </div>
+
+        <!-- Color Picker Game -->
+        <div
+          class="color-div hidden flex-col gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200"
+        >
+          <h4 class="text-lg font-semibold text-slate-900">Pick a color</h4>
+          <p class="hidden text-slate-600 text-sm">
+            Great... now it's ruined! 😅
+          </p>
+          <input
+            type="color"
+            id="color-picker"
+            onchange="changeColor()"
+            value="#0084ff"
+            class="w-14 h-10 rounded-lg cursor-pointer border-2 border-slate-200 hover:border-slate-300"
+          />
+          <button
+            onclick="resetColor()"
+            class="hidden w-fit px-4 py-2 text-sm font-medium border border-slate-300 rounded-lg hover:bg-white transition-colors"
+          >
+            Reset ↺
+          </button>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="flex flex-col gap-5">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+        >
+          Skills
+        </h2>
+        <p class="text-slate-600 leading-relaxed">
+          JavaScript, React, Next.js, Node.js, TailwindCSS, Docker, AWS, and
+          more...
+        </p>
+        <a
+          href="./skills.html"
+          class="group flex items-center gap-2 w-fit px-5 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 active:scale-95 transition-all duration-200 shadow-sm"
+        >
+          View my skills journey
+          <i
+            class="fa-solid fa-train text-xs group-hover:translate-x-1 transition-transform duration-200"
+          ></i>
+        </a>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="flex flex-col gap-6">
+        <h2
+          class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+        >
+          Latest Projects
+        </h2>
+        <div class="flex flex-col gap-6">
+          <!-- Project Card 1 - Job Portal -->
+          <article
+            class="group flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200"
+          >
+            <div class="flex-1 flex flex-col gap-2.5">
+              <span
+                class="text-xs text-slate-400 font-medium uppercase tracking-wide"
+                >Feb 19, 2026</span
+              >
+              <h3 class="text-xl font-semibold text-slate-900">DevVault</h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-black bg-black text-white border border-black uppercase tracking-tighter"
+                >
+                  NextJS
+                </span>
+
+                <span
+                  class="px-2.5 py-1 text-xs font-black bg-[#ff90e8] text-black border border-black uppercase tracking-tighter"
+                >
+                  Next Auth
+                </span>
+                <span
+                  class="px-2.5 py-1 text-xs font-black bg-violet-400 text-black border border-black uppercase tracking-tighter"
+                >
+                  Prisma ORM
+                </span>
+
+                <span
+                  class="px-2.5 py-1 text-xs font-black bg-yellow-300 text-black border border-black uppercase tracking-tighter"
+                >
+                  Typescript
+                </span>
+
+                <span
+                  class="px-2.5 py-1 text-xs font-black bg-green-400 text-black border border-black uppercase tracking-tighter"
+                >
+                  PostgreSQL
+                </span>
+                <span
+                  class="px-2.5 py-1 text-xs font-black bg-blue-400 text-black border border-black uppercase tracking-tighter"
+                >
+                  Docker
+                </span>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Your personal development vault.
+              </p>
+              <div class="flex gap-4 pt-1">
+                <a
+                  target="_blank"
+                  href="https://github.com/LALIT666/DevVault"
+                  class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  Live ↗
+                </a>
+                <a
+                  target="_blank"
+                  href="https://github.com/LALIT666/DevVault"
+                  class="text-sm text-slate-500 hover:text-slate-700 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <a
+              href="https://github.com/LALIT666/DevVault"
+              target="_blank"
+              class="sm:w-32 sm:h-24 overflow-hidden rounded-xl ring-2 ring-slate-200 hover:ring-blue-400 transition-all duration-300 cursor-pointer block flex-shrink-0"
+            >
+              <img
+                src="./public/devvault.png"
+                alt="job_board thumbnail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </a>
+          </article>
+          <!-- Project Card  - Job Portal -->
+          <article
+            class="group flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200"
+          >
+            <div class="flex-1 flex flex-col gap-2.5">
+              <span
+                class="text-xs text-slate-400 font-medium uppercase tracking-wide"
+                >Mar 19, 2026</span
+              >
+              <h3 class="text-xl font-semibold text-slate-900">Job Board</h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-blue-50 text-blue-600 rounded-md"
+                  >ReactJS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-purple-50 text-purple-600 rounded-md"
+                  >GraphQL</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-600 rounded-md"
+                  >JavaScript</span
+                >
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                A Simple Job Board
+              </p>
+              <div class="flex gap-4 pt-1">
+                <a
+                  target="_blank"
+                  href=""
+                  class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  Live ↗
+                </a>
+                <a
+                  target="_blank"
+                  href="https://github.com/LALIT666/graphQL-project-job-board"
+                  class="text-sm text-slate-500 hover:text-slate-700 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <a
+              href="https://github.com/LALIT666/graphQL-project-job-board"
+              target="_blank"
+              class="sm:w-32 sm:h-24 overflow-hidden rounded-xl ring-2 ring-slate-200 hover:ring-blue-400 transition-all duration-300 cursor-pointer block flex-shrink-0"
+            >
+              <img
+                src="./public/job_board.png"
+                alt="job_board thumbnail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </a>
+          </article>
+          <!-- Project Card  - OmniFood -->
+          <article
+            class="group flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200"
+          >
+            <div class="flex-1 flex flex-col gap-2.5">
+              <span
+                class="text-xs text-slate-400 font-medium uppercase tracking-wide"
+                >Mar 19, 2026</span
+              >
+              <h3 class="text-xl font-semibold text-slate-900">Omnifood</h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-blue-50 text-blue-600 rounded-md"
+                  >HTML</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-purple-50 text-purple-600 rounded-md"
+                  >CSS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-600 rounded-md"
+                  >JavaScript</span
+                >
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Order your meal
+              </p>
+              <div class="flex gap-4 pt-1">
+                <a
+                  target="_blank"
+                  href="https://webagencydarmstadt.netlify.app/"
+                  class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  Live ↗
+                </a>
+                <a
+                  target="_blank"
+                  href="https://github.com/LALIT666"
+                  class="text-sm text-slate-500 hover:text-slate-700 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <a
+              href="https://webagencydarmstadt.netlify.app/"
+              target="_blank"
+              class="sm:w-32 sm:h-24 overflow-hidden rounded-xl ring-2 ring-slate-200 hover:ring-blue-400 transition-all duration-300 cursor-pointer block flex-shrink-0"
+            >
+              <img
+                src="./public/omnifod.png"
+                alt="job_board thumbnail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </a>
+          </article>
+          <!-- Project Card  - 30-fit -->
+          <article
+            class="group flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200"
+          >
+            <div class="flex-1 flex flex-col gap-2.5">
+              <span
+                class="text-xs text-slate-400 font-medium uppercase tracking-wide"
+                >Jan 19, 2025</span
+              >
+              <h3 class="text-xl font-semibold text-slate-900">30-Fit</h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-blue-50 text-blue-600 rounded-md"
+                  >ReactJS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-purple-50 text-purple-600 rounded-md"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-600 rounded-md"
+                  >JavaScript</span
+                >
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                The Simple 30 Workouts Training Plan.
+              </p>
+              <div class="flex gap-4 pt-1">
+                <a
+                  target="_blank"
+                  href="https://brogram-plan.netlify.app"
+                  class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  Live ↗
+                </a>
+                <a
+                  target="_blank"
+                  href="https://github.com/LALIT666/fitness"
+                  class="text-sm text-slate-500 hover:text-slate-700 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <!-- Replace the image div in 30-Fit card -->
+            <a
+              href="https://github.com/LALIT666/fitness"
+              target="_blank"
+              class="sm:w-32 sm:h-24 overflow-hidden rounded-xl ring-2 ring-slate-200 hover:ring-blue-400 transition-all duration-300 cursor-pointer block flex-shrink-0"
+            >
+              <img
+                src="./public/fitness-30.png"
+                alt="30-fit thumbnail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </a>
+          </article>
+
+          <!-- Project Card 2 - Smolstore
+          <article
+            class="group flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200"
+          >
+            <div class="flex-1 flex flex-col gap-2.5">
+              <span
+                class="text-xs text-slate-400 font-medium uppercase tracking-wide"
+                >Jan 24, 2025</span
+              >
+              <h3 class="text-xl font-semibold text-slate-900">Smolstore</h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-600 rounded-md"
+                  >NextJS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-purple-50 text-purple-600 rounded-md"
+                  >FantaCSS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-violet-50 text-violet-600 rounded-md"
+                  >Stripe</span
+                >
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                A super cool store for programmers and productivity fiends!
+              </p>
+              <div class="flex gap-4 pt-1">
+                <a
+                  target="_blank"
+                  href="https://main.d2a4evir1uyly1.amplifyapp.com/"
+                  class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  Live ↗
+                </a>
+                <a
+                  target="_blank"
+                  href="https://github.com/jamezmca/3_smolstore"
+                  class="text-sm text-slate-500 hover:text-slate-700 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="sm:w-32 sm:h-24 overflow-hidden rounded-xl">
+              <img
+                src="https://github.com/jamezmca/1_web_portfolio/blob/main/public/smolstore.png?raw=true"
+                alt="Smolstore thumbnail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          </article> -->
+
+          <!-- Project Card 3 - Expenny
+          <article
+            class="group flex flex-col sm:flex-row gap-5 p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200"
+          >
+            <div class="flex-1 flex flex-col gap-2.5">
+              <span
+                class="text-xs text-slate-400 font-medium uppercase tracking-wide"
+                >July 15, 2023</span
+              >
+              <h3 class="text-xl font-semibold text-slate-900">
+                Expenny | The Subscription Tracker
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-600 rounded-md"
+                  >NextJS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-purple-50 text-purple-600 rounded-md"
+                  >FantaCSS</span
+                >
+                <span
+                  class="px-2.5 py-1 text-xs font-medium bg-orange-50 text-orange-600 rounded-md"
+                  >Firebase</span
+                >
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Track all your subscription analytics!
+              </p>
+              <div class="flex gap-4 pt-1">
+                <a
+                  target="_blank"
+                  href="https://sub-tracker.netlify.app/"
+                  class="text-sm text-blue-600 hover:text-blue-800 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  Live ↗
+                </a>
+                <a
+                  target="_blank"
+                  href="https://github.com/jamezmca/4_expenny"
+                  class="text-sm text-slate-500 hover:text-slate-700 font-medium hover:underline underline-offset-4 transition-colors"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="sm:w-32 sm:h-24 overflow-hidden rounded-xl">
+              <img
+                src="https://github.com/jamezmca/1_web_portfolio/blob/main/public/expenny.png?raw=true"
+                alt="Expenny thumbnail"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          </article> -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="max-w-2xl w-full mx-auto px-6 py-8 border-t border-slate-100"
+    >
+      <p class="text-center text-sm text-slate-500">
+        By
+        <a
+          href="https://github.com/LALIT666"
+          target="_blank"
+          class="text-blue-600 hover:underline underline-offset-4"
+          >Lalit Kumar</a
+        >
+        ⭐️ the repo on
+        <a
+          target="_blank"
+          href="https://github.com/LALIT666"
+          class="text-blue-600 hover:underline underline-offset-4"
+          >GitHub</a
+        >
+      </p>
+    </footer>
+
+    <!-- JavaScript - Same Logic -->
+    <script>
+      const body = document.querySelector("body");
+      const colorInput = document.getElementById("color-picker");
+      const colorDiv = document.querySelector(".color-div");
+      const hiddenText = document.querySelector(".color-div p");
+      const resetBtn = document.querySelector(".color-div button");
+      const playBtn = document.getElementById("play-game");
+
+      function playGame() {
+        colorDiv.style.display = "flex";
+        playBtn.style.display = "none";
+      }
+
+      function changeColor() {
+        const selectedColor = colorInput.value;
+        body.style.background = selectedColor;
+        resetBtn.style.display = "block";
+        hiddenText.style.display = "block";
+        colorInput.style.display = "none";
+      }
+
+      function resetColor() {
+        body.style.background = "white";
+        colorInput.style.display = "block";
+        playBtn.style.display = "block";
+        hiddenText.style.display = "none";
+        resetBtn.style.display = "none";
+        colorDiv.style.display = "none";
+      }
+    </script>
+  </body>
+</html>
